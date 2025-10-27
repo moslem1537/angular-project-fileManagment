@@ -1,0 +1,51 @@
+.container {
+  max-width: 300px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.claim-details {
+  margin-bottom: 20px;
+}
+
+.claim-details label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.claim-details span {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.claim-details .status {
+  color: #ff6f00;
+}
+
+.claim-details .creator {
+  color: #1976d2;
+}
+
+.content {
+  margin-bottom: 20px;
+}
+
+.content label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.content p {
+  margin: 0;
+}

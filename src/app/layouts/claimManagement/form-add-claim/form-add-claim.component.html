@@ -1,0 +1,26 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324" id="dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324">
+        <form #f="ngForm"  (ngSubmit)="Submit(f.value)">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="subject">Subject</label>
+            <input class="form-control" id="subject" type="text" name="subject" placeholder="subject" #s="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="s.touched&&s.invalid"><div *ngIf="s.hasError('required')">Please choose a subject.</div></div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="content">Content</label>
+            <textarea class="form-control" id="content" type="text" name="content" placeholder="content" #c="ngModel" required maxlength="650" ngModel></textarea>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="c.touched&&c.invalid">
+              <div *ngIf="c.hasError('required')">Please choose a content.</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: end;">
+            <button class="btn btn-primary" type="submit" [disabled]="f.invalid">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

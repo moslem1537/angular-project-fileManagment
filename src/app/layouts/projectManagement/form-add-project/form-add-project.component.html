@@ -1,0 +1,25 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader"
+                 [imageUrl]="imageUrl"></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel"
+           aria-labelledby="tab-dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324" id="dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324">
+        <form #f="ngForm" (ngSubmit)="Submit(f.value)">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" id="name" type="text" name="name" placeholder="name" #fn="ngModel" required
+                   ngModel/>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert"
+                 *ngIf="fn.touched&&fn.invalid">
+              <div *ngIf="fn.hasError('required')">Please choose a name.</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end col-lg-8">
+            <button class="btn btn-primary" type="submit" [disabled]="f.invalid">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

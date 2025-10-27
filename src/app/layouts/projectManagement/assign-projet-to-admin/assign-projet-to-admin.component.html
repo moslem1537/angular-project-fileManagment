@@ -1,0 +1,71 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324" id="dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324">
+        <!--<form #f="ngForm"  (ngSubmit)="Submit(f.value)">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="admin">Admin</label>
+            <select class="form-select" id="admin" aria-label="Default select example"  name="userId" #u="ngModel" required [(ngModel)]="selectedAdmin">
+              <option selected hidden>Select Admin</option>
+              <option *ngFor="let admin of adminList" [value]="admin.userId">{{ admin.firstName }} {{ admin.lastName }}</option>
+            </select>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="u.touched && u.invalid">
+              <div *ngIf="u.hasError('required')">Please select an admin.</div>
+            </div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="project">Project</label>
+            <select class="form-select" id="project" aria-label="Default select example"  name="projectId" #p="ngModel" required [(ngModel)]="selectedProject">
+              <option selected hidden>Select Project</option>
+              <option *ngFor="let project of projectList" [value]="project.projectId">{{ project.name }}</option>
+            </select>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="p.touched && p.invalid">
+              <div *ngIf="p.hasError('required')">Please select a project.</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end col-lg-8">
+            <button class="btn btn-primary" type="submit" [disabled]="f.invalid">
+              <span *ngIf="!showSpinner">Submit</span>
+              <div *ngIf="showSpinner">
+                <span  class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Loading...
+              </div>
+            </button>
+          </div>
+        </form>-->
+        <form [formGroup]="formGroup" (ngSubmit)="Submit()">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="admin">Admin</label>
+            <select class="form-select" id="admin" aria-label="Default select example" formControlName="userId">
+              <option value="" disabled selected>Choose an admin</option>
+              <option *ngFor="let admin of adminList" [value]="admin.userId">{{ admin.firstName }} {{ admin.lastName }}</option>
+            </select>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="formGroup.get('userId').touched && formGroup.get('userId').hasError('required')">
+              Please select an admin.
+            </div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="project">Project</label>
+            <select class="form-select" id="project" aria-label="Default select example" formControlName="projectId">
+              <option value="" disabled selected>Choose a project</option>
+              <option *ngFor="let project of projectList" [value]="project.projectId">{{ project.name }}</option>
+            </select>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="formGroup.get('projectId').touched && formGroup.get('projectId').hasError('required')">
+              Please select a project.
+            </div>
+          </div>
+          <div class="d-flex justify-content-end col-lg-8">
+            <button class="btn btn-primary" type="submit" [disabled]="formGroup.invalid">
+              <span *ngIf="!showSpinner">Submit</span>
+              <div *ngIf="showSpinner">
+                <span  class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Loading...
+              </div>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light border-top">
+    <div class="row">
+      <div class="col-lg">
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Project Name</p>
+          </div>
+          <div class="col">{{project.name}}</div>
+        </div>
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Creation date</p>
+          </div>
+          <div class="col">{{project.creationDate | date: 'dd/MM/yyyy HH:mm'}}</div>
+        </div>
+        <div class="row" *ngIf="project.modificationDate != null">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Modification date</p>
+          </div>
+          <div class="col">{{project.modificationDate | date: 'dd/MM/yyyy HH:mm'}}</div>
+        </div>
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Admin</p>
+          </div>
+          <div class="col">
+            <span *ngIf="project.admin !=null">{{project.admin.firstName}} {{project.admin.lastName}}</span>
+            <span *ngIf="project.admin ==null">no user yet</span>
+          </div>
+        </div>
+        <div class="row" *ngIf="showFormEditProjectAdmin" >
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-0">New Admin</p>
+          </div>
+          <div class="col" >
+            <p class="col-5">
+              <select class="form-select form-select-sm" id="status" aria-label="Default select example" name="status" [formControl]="adminFormControl">
+                <option value="" disabled selected>Choose an admin</option>
+                <option *ngFor="let admin of adminList" [value]="admin.userId">{{admin.firstName}} {{admin.lastName}}</option>
+              </select>
+            </p>
+            <div *ngIf="adminFormControl.invalid && adminFormControl.touched">
+              <small class="text-danger">Please select a new status.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer border-top text-end">
+    <a *ngIf="!showFormEditProjectAdmin" class="btn btn-falcon-default btn-sm" (click)="showFormEditProjectAdminForm()"><span class="fas fa-pencil-alt fs--2 me-1"></span>Update Admin</a>
+    <button *ngIf="showFormEditProjectAdmin" class="btn btn-falcon-default btn-sm ms-2" [disabled]="adminFormControl.invalid" (click)="save()" ><span class="fas fa-check fs--2 me-1"></span>Save changes</button>
+  </div>
+</div>

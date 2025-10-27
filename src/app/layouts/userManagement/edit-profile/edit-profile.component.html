@@ -1,0 +1,46 @@
+<!--<div class="row">
+  <div class="col-12">
+    <div class="card mb-3 btn-reveal-trigger">
+      <div class="card-header position-relative min-vh-25 mb-8">
+        <div class="cover-image">
+          <div class="bg-holder rounded-3 rounded-bottom-0" style="background-image:url(../../assets/img/generic/4.jpg);">
+          </div>
+        </div>
+        <div class="avatar avatar-5xl avatar-profile shadow-sm img-thumbnail rounded-circle">
+          <div class="h-100 w-100 rounded-circle overflow-hidden position-relative"> <img src="assets/img/adminProfile2.png" width="200" alt="" data-dz-thumbnail="data-dz-thumbnail" />
+            <input class="d-none" id="profile-image" type="file" />
+            <label class="mb-0 overlay-icon d-flex flex-center" for="profile-image"><span class="bg-holder overlay overlay-0"></span><span class="z-index-1 text-white dark__text-white text-center fs&#45;&#45;1"><span class="fas fa-camera"></span><span class="d-block">Update</span></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>-->
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-3">
+      <div class="card-header">
+        <h5 class="mb-0">Edit Profile</h5>
+      </div>
+      <div class="card-body bg-light">
+        <form class="row g-3" #f="ngForm"  (ngSubmit)="saveChange(f.value)">
+          <div class="col-lg-8">
+            <label class="form-label" for="firstName">First Name</label>
+            <input class="form-control" id="firstName" type="text" name="firstName" [(ngModel)]="user.firstName" #fn="ngModel" required  ngModel/>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="fn.touched&&fn.invalid"><div *ngIf="fn.hasError('required')">Please choose a first name.</div></div>
+          </div>
+          <div class="col-lg-8">
+            <label class="form-label" for="lastName">Last Name</label>
+            <input class="form-control" id="lastName" type="text" name="lastName" [(ngModel)]="user.lastName" #ln="ngModel" required ngModel/>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="ln.touched&&ln.invalid"><div *ngIf="ln.hasError('required')">Please choose a last name.</div></div>
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button class="btn btn-primary" type="submit" [disabled]="f.invalid">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

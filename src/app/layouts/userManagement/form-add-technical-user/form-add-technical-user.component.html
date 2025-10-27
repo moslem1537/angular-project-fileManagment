@@ -1,0 +1,49 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324" id="dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324">
+        <form #f="ngForm"  (ngSubmit)="Submit(f.value)">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="userName">Username</label>
+            <input class="form-control" id="userName" type="text" name="userName" placeholder="username" #e="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="e.touched&&e.invalid">
+              <div *ngIf="e.hasError('required')">Please choose a username.</div>
+            </div>
+          </div>
+          <!--<div class="mb-3 col-lg-8">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" id="password" type="password" name="password" placeholder="Password" #p="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="p.touched&&p.invalid"><div *ngIf="p.hasError('required')">Please choose a password.</div></div>
+          </div>-->
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="Authorization">Authorization</label>
+            <div class="form-check" id="Authorization">
+              <input class="form-check-input" id="readAuthorization" type="checkbox" name="readAuthorization" [(ngModel)]="readAuthorization" #p="ngModel" ngModel />
+              <label class="form-check-label" for="readAuthorization">Read</label>
+            </div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <div class="form-check">
+              <input class="form-check-input" id="writeAuthorization" type="checkbox" name="writeAuthorization" [(ngModel)]="writeAuthorization" #p="ngModel"  ngModel />
+              <label class="form-check-label" for="writeAuthorization">Write</label>
+            </div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <div class="form-check">
+              <input class="form-check-input" id="filterAuthorization" type="checkbox" name="filterAuthorization" [(ngModel)]="filterAuthorization" #p="ngModel" ngModel />
+              <label class="form-check-label" for="filterAuthorization">Filter & Search</label>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" [disabled]="f.invalid">
+            <span *ngIf="!showSpinner">Submit</span>
+            <div *ngIf="showSpinner">
+              <span  class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              Loading...
+            </div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

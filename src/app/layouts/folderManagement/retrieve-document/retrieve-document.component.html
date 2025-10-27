@@ -1,0 +1,240 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader"
+                 [imageUrl]="imageUrl"></app-page-header>
+<!--<div class="card mb-3">
+  <div class="card-body bg-light overflow-hidden">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-3ac55bd4-f3a2-4142-9ca1-9e81428e7c46" id="dom-3ac55bd4-f3a2-4142-9ca1-9e81428e7c46">
+&lt;!&ndash;
+        <iframe [src]="fileUrl" width="100%" height="500"></iframe>
+&ndash;&gt;
+        <img *ngIf="document.format =='Image'" class="img-thumbnail" [src]="fileUrl" alt="" width="500px" />
+&lt;!&ndash;
+        <video *ngIf="document.format =='Video'" [src]="fileUrl" alt=""></video>
+&ndash;&gt;
+        &lt;!&ndash;<video *ngIf="document.format =='Video'" controls width="100%">
+          <source [src]="fileUrl" >
+        </video>&ndash;&gt;
+        &lt;!&ndash;<video width="320" height="240" controls>
+          <source [src]="fileUrl" type="video/mp4">
+        </video>
+        <br>
+        {{fileUrl}}&ndash;&gt;
+      </div>&lt;!&ndash;        <div class="player rounded-3" data-plyr-provider="vimeo" data-plyr-embed-id="76979871"></div>
+        <div class="player rounded-3" data-plyr-provider="youtube" data-plyr-embed-id="bTqVqk7FSmY"> </div>&ndash;&gt;
+
+    </div>
+  </div>
+</div>-->
+<!--<div class="card mb-3 col-xl-8 col-lg-12 col-md-12">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-af453006-52c9-49a8-b44e-13ceb243af09" id="dom-af453006-52c9-49a8-b44e-13ceb243af09"><a href="./assets/img/generic/9.jpg" data-gallery="gallery-2">
+        <img class="img-fluid rounded" src="./assets/img/generic/9.jpg" alt="" />
+      </a>
+      </div>
+    </div>
+  </div>
+</div>-->
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="product-slider" id="galleryTop">
+          <!-- <div class="swiper-slide h-100 border rounded-1" style="width: 393px; margin-right: 5px;" >
+             <img *ngIf="document.format =='Image'" class="rounded-1 fit-cover h-100 w-100" [src]="fileUrl" alt="" />
+             <img *ngIf="document.format =='PDF'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/pdf.png" alt="" />
+             <img *ngIf="document.format =='Excel'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/excel.png" alt="" />
+             <img *ngIf="document.format =='PowerPoint'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/ppt.png" alt="" />
+             <img *ngIf="document.format =='Word'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/word.png" alt="" />
+             <img *ngIf="document.format =='Text'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/txt.png" alt="" />
+           </div>-->
+          <div class="hoverbox rounded-3 text-center">
+            <div class="swiper-slide h-100 border rounded-1" style="width: 393px; margin-right: 5px;">
+              <img *ngIf="document.format =='Image'" class="rounded-1 fit-cover h-100 w-100" [src]="fileUrl" alt=""/>
+              <img *ngIf="document.format =='PDF'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/pdf.png"
+                   alt=""/>
+              <img *ngIf="document.format =='Excel'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/excel.png"
+                   alt=""/>
+              <img *ngIf="document.format =='PowerPoint'" class="rounded-1 fit-cover h-100 w-100"
+                   src="assets/img/ppt.png" alt=""/>
+              <img *ngIf="document.format =='Word'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/word.png"
+                   alt=""/>
+              <img *ngIf="document.format =='Text'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/text.png"
+                   alt=""/>
+              <img *ngIf="document.format =='Video'" class="rounded-1 fit-cover h-100 w-100" src="assets/img/video.png"
+                   alt=""/>
+            </div>
+            <!--<a *ngIf="document.format =='Image' || document.format =='PDF' || document.format =='Text' || document.format =='Video'" class="light hoverbox-content bg-dark p-5 flex-center" [href]="fileUrl">
+                <span class="text-500 far fa-eye" ></span>
+            </a>
+            <a *ngIf="document.format !='Image' && document.format !='PDF' && document.format !='Text' || document.format !='Video'" class="light hoverbox-content bg-dark p-5 flex-center" [href]="fileUrl">
+              <span class="text-500 far fa-arrow-alt-circle-down" ></span>
+            </a>-->
+            <a class="light hoverbox-content bg-dark p-5 flex-center" [href]="fileUrl">
+              <span class="text-500 far fa-eye"
+                    *ngIf="document.format =='Image' || document.format =='PDF' || document.format =='Text' || document.format =='Video'"></span>
+              <span class="text-500 far fa-arrow-alt-circle-down"
+                    *ngIf="document.format =='Word' || document.format =='Excel' || document.format =='PowerPoint'"></span>
+            </a>
+            <!--[href]="fileUrl"-->
+            <!--(click)="download()"-->
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h5>{{document.title}}</h5><a class="fs--1 mb-2 d-block" [href]="fileUrl">{{document.format}}</a>
+        <p class="fs--1" style="text-align: justify; text-justify: auto;"
+           *ngIf="document.description != null">{{document.description}}</p>
+        <p class="fs--1">Size: <strong class="text-primary">{{(document.size / 1024000) | number:'1.3-3'}} Mo</strong>
+        </p>
+        <p class="fs--1 mb-3" *ngIf="document.tags != null">Tags: <strong
+          class="text-primary">{{document.tags}}</strong></p>
+        <!--<p class="fs&#45;&#45;1 mb-1" *ngIf="document.author != null">
+          <span>Created by: </span><strong>{{document.author.userName}}</strong></p>-->
+        <p class="fs--1 mb-1">
+          <span>Creation date: </span><strong>{{document.creationDate | date: 'dd/MM/yyyy'}}</strong></p>
+        <p class="fs--1 mb-1" *ngIf="document.modificationDate != null">
+          <span>Modification date: </span><strong>{{document.modificationDate | date: 'dd/MM/yyyy'}}</strong></p>
+        <!--a supprimé start -->
+        <div class="ratio ratio-16x9" hidden="hidden">
+          <iframe [src]="fileUrl" allowfullscreen="allowfullscreen" title="YouTube video"></iframe>
+        </div>
+        <!--a supprimé end -->
+        <!--
+                   <button class="btn p-0 ms-2" type="button" data-bs-toggle="modal"  data-bs-placement="top" data-bs-target="#deleteModal" title="Delete" ><span class="text-500 far fa-eye"></span></button>
+        -->
+      </div>
+    </div>
+    <div class="row" *ngIf="dataProcessing(document)">
+      <div class="col-12">
+        <div class="overflow-hidden mt-4">
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" *ngIf="showContent(document)">
+              <a class="nav-link active ps-0" id="description-tab" data-bs-toggle="tab" href="#tab-description"
+                 role="tab" aria-controls="tab-description" aria-selected="true">Content</a>
+            </li>
+            <li class="nav-item" *ngIf="showMostFrequentWords(document)">
+              <a class="nav-link px-2 px-md-3" id="specifications-tab" data-bs-toggle="tab" href="#tab-specifications"
+                 role="tab" aria-controls="tab-specifications" aria-selected="false">Most Frequent Words</a>
+            </li>
+            <li class="nav-item" *ngIf="this.ListFileUrl && this.ListFileUrl.length > 0">
+              <a class="nav-link px-2 px-md-3" id="reviews-tab" data-bs-toggle="tab" href="#tab-reviews" role="tab"
+                 aria-controls="tab-reviews" aria-selected="false">Extracted images</a>
+            </li>
+            <li class="nav-item" *ngIf="this.ListVersion && this.ListVersion.length > 0">
+              <a class="nav-link px-2 px-md-3" id="versions-tab" data-bs-toggle="tab" href="#tab-versions" role="tab"
+                 aria-controls="tab-versions" aria-selected="false">Versions</a>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="tab-description" role="tabpanel"
+                 aria-labelledby="description-tab">
+              <div class="mt-3">
+                <p *ngIf="document.format =='PDF'"
+                   style="text-align: justify; text-justify: auto;">{{document.documentPDF.content}}</p>
+                <p *ngIf="document.format =='Excel'"
+                   style="text-align: justify; text-justify: auto;">{{document.documentExcel.content}}</p>
+                <p *ngIf="document.format =='Word'"
+                   style="text-align: justify; text-justify: auto;">{{document.documentWord.content}}</p>
+                <p *ngIf="document.format =='PowerPoint'"
+                   style="text-align: justify; text-justify: auto;">{{document.documentPPT.content}}</p>
+                <p *ngIf="document.format =='Text'"
+                   style="text-align: justify; text-justify: auto;">{{document.documentTxt.content}}</p>
+              </div>
+            </div>
+            <div class="tab-pane fade mt-3" id="tab-specifications" role="tabpanel"
+                 aria-labelledby="specifications-tab">
+              <div *ngIf="document.format =='PDF'">
+                <ul *ngFor="let word of document.documentPDF.mostFrequentWords">
+                  <li>{{word}}</li>
+                </ul>
+              </div>
+              <div *ngIf="document.format =='Word'">
+                <ul *ngFor="let word of document.documentWord.mostFrequentWords">
+                  <li>{{word}}</li>
+                </ul>
+              </div>
+              <div *ngIf="document.format =='PowerPoint'">
+                <ul *ngFor="let word of document.documentPPT.mostFrequentWords">
+                  <li>{{word}}</li>
+                </ul>
+              </div>
+              <div *ngIf="document.format =='Text'">
+                <ul *ngFor="let word of document.documentTxt.mostFrequentWords">
+                  <li>{{word}}</li>
+                </ul>
+              </div>
+              <div *ngIf="document.format =='Excel'">
+                <ul *ngFor="let word of document.documentExcel.mostFrequentWords">
+                  <li>{{word}}</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tab-reviews" role="tabpanel" aria-labelledby="reviews-tab">
+              <div class="row mt-3">
+                <div class="row mt-n2 wow fadeInUp">
+                  <div class="col-lg-4 col-md-6 wow fadeInUp" *ngFor="let i of ListFileUrl">
+                    <a class="service-item d-block rounded-3 text-right h-100 p-4" [href]="i">
+                      <div class="card-img-top"><img class="img-fluid rounded" [src]="i" alt="Card image cap"/></div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tab-versions" role="tabpanel" aria-labelledby="versions-tab">
+              <div class="row mt-3 ms-5">
+                <table>
+                  <thead>
+                  <th>version</th>
+                  <th>Name</th>
+                  <th>last Modification</th>
+                  <th>Action</th>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let v of ListVersion">
+                    <td>{{v.version}}</td>
+                    <td>
+                      <a [href]="v.fileUrl">
+                        {{v.documentName}}
+                      </a>
+                    </td>
+                    <td>{{v.lastModification | date: 'dd/MM/yyyy'}}</td>
+                    <td><button class="btn p-0" type="button" data-bs-toggle="modal" data-bs-placement="top"
+                            data-bs-target="#restoreVersionModal" title="Restore" (click)="getVersion(v)"><span
+                      class="text-500 fas fa-undo-alt"></span></button></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="restoreVersionModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="version" style="max-width: 500px">
+    <div class="modal-content position-relative">
+      <div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+        <button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+          <h4 class="mb-1" id="modalExampleDemoLabel">Restore Document Version </h4>
+        </div>
+        <div class="p-4 pb-0">
+          <p style="font-size: 18px">Are you sure to restore the version {{documentVersionName}} ?</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+        <button  class="btn btn-warning" type="button" (click)="restoreDocumentVersion()"
+                data-bs-dismiss="modal">Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

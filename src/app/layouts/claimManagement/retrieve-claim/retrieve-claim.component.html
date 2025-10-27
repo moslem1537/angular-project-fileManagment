@@ -1,0 +1,65 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light border-top">
+    <div class="row">
+      <div class="col-lg">
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Subject</p>
+          </div>
+          <div class="col">{{claim.subject}}</div>
+        </div>
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Created At</p>
+          </div>
+          <div class="col">{{claim.creationDate | date: 'dd/MM/yyyy HH:mm'}}</div>
+        </div>
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Creator</p>
+          </div>
+          <div class="col">{{claim.creator.firstName}} {{claim.creator.lastName}}</div>
+        </div>
+        <div class="row">
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-1">Description</p>
+          </div>
+          <div class="col">
+            <p class="col">{{claim.content}}</p>
+          </div>
+        </div>
+        <div class="row" >
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-0">Status</p>
+          </div>
+          <div class="col">
+            <p class="col"><span class="badge badge-soft-secondary" *ngIf="claim.status =='Pending'">{{claim.status}}</span>
+              <span class="badge badge-soft-info" *ngIf="claim.status =='UnderReview'">{{claim.status}}</span>
+              <span class="badge badge-soft-success" *ngIf="claim.status =='Resolved'">{{claim.status}}</span></p>
+          </div>
+        </div>
+        <div class="row" *ngIf="showFormEditStatusClaim && roleUser == 'SuperAdmin'" >
+          <div class="col-5 col-sm-4">
+            <p class="fw-semi-bold mb-0">New Status</p>
+          </div>
+          <div class="col" >
+            <p class="col-5">
+              <select class="form-select form-select-sm" id="status" aria-label="Default select example" name="status" [formControl]="statusFormControl">
+                <option value="" disabled selected>Choose a status</option>
+                <option *ngFor="let statusItem of statusList" [value]="statusItem.name">{{ statusItem.name }}</option>
+              </select>
+            </p>
+            <div *ngIf="statusFormControl.invalid && statusFormControl.touched">
+              <small class="text-danger">Please select a new status.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer border-top text-end" *ngIf="roleUser == 'SuperAdmin'">
+    <a *ngIf="!showFormEditStatusClaim" class="btn btn-falcon-default btn-sm" (click)="showFormEditStatus()"><span class="fas fa-pencil-alt fs--2 me-1"></span>Update Status</a>
+    <button *ngIf="showFormEditStatusClaim" class="btn btn-falcon-default btn-sm ms-2" [disabled]="statusFormControl.invalid" (click)="save()" ><span class="fas fa-check fs--2 me-1"></span>Save changes</button>
+  </div>
+</div>

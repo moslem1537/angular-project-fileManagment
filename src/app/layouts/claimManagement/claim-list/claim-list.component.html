@@ -1,0 +1,64 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body pt-0">
+    <div class="tab-content mt-3">
+      <div class="d-flex align-items-center justify-content-end my-3">
+        <div class="col-2">
+          <select class="form-select" id="inlineFormSelectPref" (change)="selectedCriteria($event)" >
+            <option disabled selected="">Filter By...</option>
+            <option value="1">Pending</option>
+            <option value="2">UnderReview</option>
+            <option value="3">Resolved</option>
+          </select>
+        </div>
+      </div>
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-55d552bf-cdbd-40f9-856d-410188578fda" id="dom-55d552bf-cdbd-40f9-856d-410188578fda">
+        <div id="tableExample2">
+          <div class="table-responsive scrollbar">
+            <table class="table table-bordered table-striped fs--1 mb-3">
+              <thead class="bg-200 text-900">
+              <tr>
+                <th>Subject</th>
+                <th>Creation Date</th>
+                <th>Status</th>
+                <th>Creator</th>
+                <th>Action</th>
+              </tr>
+              </thead>
+              <tbody class="list" *ngFor="let c of claimList">
+              <tr>
+                <td>{{c.subject}}</td>
+                <td>{{c.creationDate | date: 'dd/MM/yyyy'}}</td>
+                <td><span class="badge badge-soft-secondary" *ngIf="c.status =='Pending'">{{c.status}}</span>
+                  <span class="badge badge-soft-info" *ngIf="c.status =='UnderReview'">{{c.status}}</span>
+                  <span class="badge badge-soft-success" *ngIf="c.status =='Resolved'">{{c.status}}</span>
+                </td>
+                <td>{{c.creator.firstName}} {{c.creator.lastName}}</td>
+                <td>
+                  <div class="text-center">
+                    <button class="btn p-0 ms-2" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Details" (click)="getDetail(c.claimId)" ><span class="text-500 fas fa-eye" ></span></button>
+                  </div>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+            <nav aria-label="..." *ngIf="claimList && claimList.length > 0">
+              <ul class="pagination justify-content-center">
+                <li class="page-item"><a class="page-link" (click)="setPreviousPage($event)">Previous</a></li>
+                <li class="page-item"  *ngFor="let p of pages ; let i = index " [ngClass]="{'active':i==page}">
+                  <a class="page-link"   href="" (click)="setPage(i,$event)">{{i+1}}</a>
+                </li>
+                <li class="page-item"><a class="page-link" (click)="setNextPage($event)">Next</a></li>
+              </ul>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+      <div *ngIf="showNoItems" class="d-flex flex-column flex-center">
+        <img class="img-fluid rounded " width="400px" src="assets/img/noItemsFound.png" alt="">
+        <h5>No claims found.</h5>
+      </div>
+    </div>
+  </div>
+</div>

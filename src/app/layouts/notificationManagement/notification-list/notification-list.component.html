@@ -1,0 +1,32 @@
+<div class="card overflow-hidden mb-3">
+  <div class="card-header bg-light">
+    <div class="row flex-between-center">
+      <div class="col-sm-auto">
+        <h5 class="mb-1 mb-md-0">Your Notifications</h5>
+      </div>
+      <div class="col-sm-auto fs--1"><a class="font-sans-serif ms-2 ms-sm-3" (click)="updateUserNotificationToAllSeenByUser()">Mark all as read</a></div>
+    </div>
+  </div>
+  <div class="card-body fs--1 p-0">
+    <div class="card-body fs--1 p-0" *ngFor="let n of notificationList">
+      <a class="border-bottom-0 notification rounded-0 border-x-0 border-300" [class.notification-unread]="!n.seen"  (click)="navigateToDocumentOrFolder(n)">
+        <div class="notification-avatar">
+          <div class="avatar avatar-xl me-3">
+            <img *ngIf="n.notification.folder != null" class="rounded-circle" src="https://icons.iconarchive.com/icons/graphicloads/long-shadow-documents/96/document-add-icon.png" width="96" height="96" alt="" />
+            <img *ngIf="n.notification.document != null" class="rounded-circle" src="https://icons.iconarchive.com/icons/graphicloads/long-shadow-documents/96/document-filetype-word-icon.png" width="96" height="96" alt="" />
+
+          </div>
+        </div>
+        <div class="notification-body">
+          <p class="mb-1">{{n.notification.content}} "<span *ngIf="n.notification.document != null">{{n.notification.document.title}}</span><span *ngIf="n.notification.folder != null">{{n.notification.folder.name}}</span>"</p>
+          <span class="notification-time"><span class="me-2" role="img" aria-label="Emoji">📢</span>{{ n.notification.creationDate | dateFromNow }}</span>
+
+        </div>
+      </a>
+    </div>
+    <div *ngIf="notificationList && notificationList.length == 0">
+        <span> You don't have any new notifications.</span>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader" [imageUrl]="imageUrl" ></app-page-header>
+<div class="card mb-3">
+  <div class="card-body bg-light">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel" aria-labelledby="tab-dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324" id="dom-d4ebf6c5-74b4-4308-8c64-cda718c9b324">
+        <form #f="ngForm"  (ngSubmit)="Submit(f.value)">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="firstName">First Name</label>
+            <input class="form-control" id="firstName" type="text" name="firstName" placeholder="first Name" #fn="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="fn.touched&&fn.invalid"><div *ngIf="fn.hasError('required')">Please choose a first name.</div></div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="lastName">Last Name</label>
+            <input class="form-control" id="lastName" type="text" name="lastName" placeholder="last Name" #ln="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="ln.touched&&ln.invalid"><div *ngIf="ln.hasError('required')">Please choose a last name.</div></div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="email">Email address</label>
+            <input class="form-control" id="email" type="email" name="email" placeholder="name@example.com" #e="ngModel" required email ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="e.touched&&e.invalid">
+              <div *ngIf="e.hasError('required')">Please choose an email.</div>
+              <div *ngIf="e.hasError('email')">Please choose a valid email.</div>
+            </div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" id="password" type="password" name="password" placeholder="Password" #p="ngModel" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="p.touched&&p.invalid"><div *ngIf="p.hasError('required')">Please choose a password.</div></div>
+          </div>
+          <button class="btn btn-primary" type="submit" [disabled]="f.invalid">
+            <span *ngIf="!showSpinner">Submit</span>
+            <div *ngIf="showSpinner">
+              <span  class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              Loading...
+            </div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<app-page-header [headerTitle]="headerTitle" [descriptionHeader]="descriptionHeader"
+                 [imageUrl]="imageUrl"></app-page-header>
+<div class="card mb-5" *ngIf="!showForm">
+  <div class="card-body overflow-hidden p-lg-6">
+    <div class="row align-items-center">
+      <div class="col-lg-6"><img class="img-fluid" src="assets/img/icons/spot-illustrations/21.png" alt=""/></div>
+      <div class="col-lg-6 ps-lg-4 my-5 text-center text-lg-start">
+        <form enctype="multipart/form-data" class="mb-3">
+          <fieldset>
+            <div class="form-group">
+              <div>
+                <input class="form-control" (change)="onChangeFiles($event)" type="file" multiple
+                       aria-label="Select file(s)"/>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+        <div class="d-flex justify-content-end">
+          <a class="btn btn-falcon-primary" (click)="uploadFiles()">Upload</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="fileStatus.status==='progress'" class="mb-3">
+    <div class="progress">
+      <div [style.width.%]="fileStatus.percent" class="progress-bar progress-bar-animated bg-info" role="progressbar"
+           aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+        {{ fileStatus.requestType }} {{ fileStatus.percent }}
+      </div>
+    </div>
+  </div>
+</div>
+<!--<div class="card mb-5" *ngIf="showForm">
+  <div class="card-body overflow-hidden p-lg-6">
+    <div class="row align-items-center">
+      <div class="col-lg-6"><img class="img-fluid" src="assets/img/icons/spot-illustrations/21.png" alt="" /></div>
+      <div class="col-lg-6 ps-lg-4 my-5 text-center text-lg-start">
+        <form #f="ngForm"  (ngSubmit)="Submit(f.value)" class="mb-3">
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="title">title</label>
+            <input class="form-control" id="title" type="text" name="title" placeholder="title" #fn="ngModel" [(ngModel)]="document.title" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="fn.touched&&fn.invalid"><div *ngIf="fn.hasError('required')">Please choose a name.</div></div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" type="text" name="description" placeholder="description" #ln="ngModel" [(ngModel)]="document.description" required ngModel></textarea>
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="ln.touched&&ln.invalid"><div *ngIf="ln.hasError('required')">Please write a description.</div></div>
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="form-label" for="tags">Tags</label>
+            <input class="form-control" id="tags" type="text" name="tags" placeholder="tags" #e="ngModel" [(ngModel)]="document.tags" required ngModel />
+            <div class="alert alert-danger mb-3 mt-3" style="font-size: 15px; padding: 8px; margin: 0;" role="alert" *ngIf="e.touched&&e.invalid">
+              <div *ngIf="e.hasError('required')">Please choose one or many tags.</div>
+            </div>
+          </div>
+          <button class="btn btn-falcon-primary" type="submit" [disabled]="f.invalid">Add</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>-->
+
